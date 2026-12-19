@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>LinkLens | PRJ-15</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f7;color:#112e40;font:16px/1.5 "Segoe UI",sans-serif}
+main,header div{max-width:860px;margin:auto;padding:0 22px}
+header{background:#102e40;color:white}
+header div,.row,form{display:flex;align-items:center;gap:12px}
+header div{height:68px;justify-content:space-between}
+header strong{font-size:23px;letter-spacing:-.6px}
+svg{vertical-align:middle;margin-right:10px}
+small{color:#a1eed9;font-weight:600}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-1.3px;margin:34px 0 8px}
+p{margin:5px 0 14px;color:#415e6b}
+section{background:white;border:1px solid #d4e0e4;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 5px 15px #11334506}
+label,b{font-weight:650}
+form{margin:9px 0 15px}
+input,button{font:inherit;border:1px solid #a1b6bf;border-radius:8px;padding:12px}
+input{width:100%;min-width:0;background:#fbfcfd}
+button{cursor:pointer;font-weight:600;color:#164755;background:white;padding:6px 11px;font-size:14px}
+button:hover{background:#e1f5f1}
+form button{background:#006e62;border:0;color:white;padding:13px 22px;white-space:nowrap;font-size:16px}
+form button:hover{background:#005146}
+.row{flex-wrap:wrap;gap:8px;font-size:14px}
+#clear{margin-left:auto;border:none;text-decoration:underline}
+h2{font-size:22px;margin:0}
+#result{border-top:5px solid #688390;overflow-wrap:anywhere}
+#result.warn{border-color:#cb501b}
+.warn h2,.flag{color:#a43104}
+#result.quiet{border-color:#00786a}
+li{border-top:1px solid #e0e7eb;padding:10px 0;display:flex;gap:14px}
+li b{min-width:55px;color:#426576}
+ul{list-style:none;margin:12px 0;padding:0}
+aside{background:#eaf4f5;padding:14px;border-radius:8px}
+details,footer{font-size:14px;color:#415e6b;margin:18px 0}
+summary{font-weight:bold;cursor:pointer}
+@media(max-width:550px){form{display:grid}section{padding:16px}header small{font-size:12px}main{padding:0 14px}}
+</style>
+<header><div><strong><svg width="32" height="34" viewBox="0 0 32 34" fill="none" stroke="#86ecd2" stroke-width="2.5"><path d="M16 2L30 7V15Q29 26 16 32Q3 26 2 15V7Z"/><circle cx="14" cy="14" r="5"/><path d="M18 18L23 23"/></svg>LinkLens</strong><small>OFFLINE &nbsp; / &nbsp; PRJ-15</small></div></header>
+<main>
+<h1>Check a link before you click</h1>
+<p>Inspect the address without opening it. Use practice links only and leave out private details.</p>
+<section>
+<label for="url">Website address</label>
+<form><input id="url" autocomplete="off" spellcheck="false" placeholder="https://example.org" autocapitalize="none"><button>Check URL</button></form>
+<div class="row">Try a sample
+<button data-url="https://example.org/help">Standard</button>
+<button data-url="https://maybannk.test">Bank typo</button>
+<button data-url="https://g0v.my.test">Government</button>
+<button data-url="https://tiny.cc/demo">Short link</button>
+<button data-url="http://192.0.2.8">HTTP + IP</button>
+<button id="clear">Clear</button></div>
+</section>
+<section id="result" aria-live="polite"></section>
+<details><summary>What can this checker detect?</summary>
+<p>It checks HTTP, numeric hosts, selected shorteners and names similar to maybank, cimb, publicbank, gov.my and gov.in. It also highlights embedded user information and encoded international names. Some legitimate links trigger warnings. Other imitations may go undetected.</p>
+<p>It cannot verify ownership, follow redirects, check certificates or inspect a page. A matching name alone proves nothing. No entries are saved by the app.</p></details>
+<footer>CCS2263 &nbsp; / &nbsp; Suspicious URL &amp; Fake Website Lookalike Checker</footer>
+</main>
+<script>
+'use strict';
+const shorteners = ['tiny.cc','bit.ly','t.co','tinyurl.com','is.gd'];
+const banks = ['maybank','cimb','publicbank'];
+const governments = ['gov.my','gov.in'];
+const under = (host, domain) => host === domain || host.endsWith('.' + domain);
+
+// Compare one edit at a time, including a swap of adjacent letters.
+function near(a,b) {
+  if (a === b || Math.abs(a.length-b.length)>1) return false;
+  if (a.length < b.length) return near(b,a);
+  let i=0;
+  while (a[i] === b[i]) i++;
+  if (a.length > b.length) return a.slice(i+1) === b.slice(i);
+  return a.slice(i+1) === b.slice(i+1) ||
+    (a[i] === b[i+1] && a[i+1] === b[i] && a.slice(i+2) === b.slice(i+2));
+}
+
+function imitation(host) {
+  const labels = host.split('.');
+  for (const part of labels.flatMap(label=>[label,...label.split('-')])) {
+    for (const bank of banks) {
+      if (near(part,bank)) return part+' resembles '+bank+'.';
+      if (part === bank && !under(host,bank+'.com') && !under(host,bank+'.com.my'))
+        return bank+' appears outside the example bank endings.';
+    }
+  }
+  // Short government labels need a country context to limit accidental matches.
+  for (let i=0; i<labels.length-1; i++) {
+    const pair = labels[i]+'.'+labels[i+1];
+    for (const domain of governments) {
+      if (pair === domain && !under(host,domain)) return domain+' is followed by another domain.';
+      if (near(pair,domain)) return pair+' resembles '+domain+'.';
+    }
+  }
+  return '';
+}
+
+function inspect(raw) {
+  const value = raw.trim();
+  const invalid = {status:'Invalid input',host:'',checks:[],advice:'Paste one complete http:// or https:// address with a valid host. Use up to 2,048 characters.'};
+  if (value.length>2048 || !/^https?:\/\/[^/?#]/i.test(value) || /[\s\\\u0000-\u001f\u007f]/.test(value)) return invalid;
+  let parsed;
+  try { parsed = new URL(value); } catch { return invalid; }
+  const host = parsed.hostname.replace(/\.$/,'');
+  const ip = host.startsWith('[') || /^(\d+\.){3}\d+$/.test(host);
+  if (!ip && (!host.includes('.') || host.length>253 ||
+      host.split('.').some(x=>!/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(x)))) return invalid;
+
+  const typo = imitation(host);
+  const checks = [];
+  function add(code,flag,message) { checks.push({code,flag,message}); }
+  const http = parsed.protocol==='http:';
+  add('HTTP',http,http?'HTTP lacks transport encryption.':'HTTPS specified. Site identity remains unverified.');
+  add('IP',ip,ip?'The host is an IP address. Check who operates it.':'The host uses a domain name.');
+  const short = shorteners.some(domain=>under(host,domain));
+  add('Short',short,short?'Known shortener. The final destination is hidden.':'No listed shortener matched.');
+  add('Name',!!typo,typo || 'No listed bank or government lookalike matched.');
+  if (parsed.username || parsed.password) add('User',true,'Text before @ can hide the actual host.');
+  if (host.split('.').some(x=>x.startsWith('xn--'))) add('IDN',true,'Encoded international name. Verify its spelling independently.');
+  const count = checks.filter(x=>x.flag).length;
+  return {host,checks,status:count ? count+' warning'+(count===1?'':'s') : 'No listed flags',
+    advice:count?'Stop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback.':
+    'This result cannot prove safety. Verify unexpected requests through a known contact before sharing information.'};
+}
+
+const input = document.querySelector('#url');
+const panel = document.querySelector('#result');
+// Render untrusted text without creating clickable links or interpreting HTML.
+function element(tag,text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+function reset() {
+  panel.className='';
+  panel.replaceChildren(element('h2','Ready to check'),element('p','Enter a URL or select a sample to see the host and each check.'));
+}
+function show() {
+  const report = inspect(input.value);
+  panel.className = !report.host ? '' : report.checks.some(x=>x.flag) ? 'warn' : 'quiet';
+  panel.replaceChildren(element('h2',report.status));
+  if (report.host) {
+    panel.append(element('p','Parsed host  ·  '+report.host));
+    const list = element('ul','');
+    for (const item of report.checks) {
+      const row = element('li','');
+      const badge = element('b',item.flag?'Flag':'Pass');
+      if (item.flag) badge.className='flag';
+      row.append(badge,element('span',item.code+' — '+item.message));
+      list.append(row);
+    }
+    panel.append(list);
+  }
+  panel.append(element('aside',report.advice));
+}
+document.querySelector('form').onsubmit = event=>{event.preventDefault();show();};
+document.querySelectorAll('[data-url]').forEach(button=>button.onclick=()=>{
+  input.value=button.dataset.url;
+  show();
+});
+input.oninput=reset;
+document.querySelector('#clear').onclick=()=>{input.value='';reset();input.focus();};
+reset();
+</script></html>

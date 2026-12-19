@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "url": "https://example.org/help",
+    "expected": "None",
+    "actual": "None",
+    "pass": true,
+    "output": "No listed flags\n\nParsed host · example.org\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nThis result cannot prove safety. Verify unexpected requests through a known contact before sharing information."
+  },
+  {
+    "id": 2,
+    "url": "http://example.org",
+    "expected": "HTTP",
+    "actual": "HTTP",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · example.org\n\nFlag\nHTTP — HTTP lacks transport encryption.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 3,
+    "url": "https://192.0.2.8",
+    "expected": "IP",
+    "actual": "IP",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · 192.0.2.8\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nFlag\nIP — The host is an IP address. Check who operates it.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 4,
+    "url": "https://tiny.cc/demo",
+    "expected": "Short",
+    "actual": "Short",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · tiny.cc\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nFlag\nShort — Known shortener. The final destination is hidden.\nPass\nName — No listed bank or government lookalike matched.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 5,
+    "url": "https://maybannk.test",
+    "expected": "Name",
+    "actual": "Name",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · maybannk.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nFlag\nName — maybannk resembles maybank.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 6,
+    "url": "https://g0v.my.test",
+    "expected": "Name",
+    "actual": "Name",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · g0v.my.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nFlag\nName — g0v.my resembles gov.my.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 7,
+    "url": "http://192.0.2.8",
+    "expected": "HTTP, IP",
+    "actual": "HTTP, IP",
+    "pass": true,
+    "output": "2 warnings\n\nParsed host · 192.0.2.8\n\nFlag\nHTTP — HTTP lacks transport encryption.\nFlag\nIP — The host is an IP address. Check who operates it.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 8,
+    "url": "https://[2001:db8::1]/",
+    "expected": "IP",
+    "actual": "IP",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · [2001:db8::1]\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nFlag\nIP — The host is an IP address. Check who operates it.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 9,
+    "url": "  HTTPS://TINY.CC./x  ",
+    "expected": "Short",
+    "actual": "Short",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · tiny.cc\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nFlag\nShort — Known shortener. The final destination is hidden.\nPass\nName — No listed bank or government lookalike matched.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 10,
+    "url": "https://example.org/tiny.cc",
+    "expected": "None",
+    "actual": "None",
+    "pass": true,
+    "output": "No listed flags\n\nParsed host · example.org\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nThis result cannot prove safety. Verify unexpected requests through a known contact before sharing information."
+  },
+  {
+    "id": 11,
+    "url": "https://tiny.cc@demo.test",
+    "expected": "User",
+    "actual": "User",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · demo.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nFlag\nUser — Text before @ can hide the actual host.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 12,
+    "url": "https://gov.my.demo.test",
+    "expected": "Name",
+    "actual": "Name",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · gov.my.demo.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nFlag\nName — gov.my is followed by another domain.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 13,
+    "url": "https://maybnak.test",
+    "expected": "Name",
+    "actual": "Name",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · maybnak.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nFlag\nName — maybnak resembles maybank.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 14,
+    "url": "https://bücher.test",
+    "expected": "IDN",
+    "actual": "IDN",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · xn--bcher-kva.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nFlag\nIDN — Encoded international name. Verify its spelling independently.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 15,
+    "url": "",
+    "expected": "Invalid",
+    "actual": "Invalid",
+    "pass": true,
+    "output": "Invalid input\nPaste one complete http:// or https:// address with a valid host. Use up to 2,048 characters."
+  },
+  {
+    "id": 16,
+    "url": "javascript:void(0)",
+    "expected": "Invalid",
+    "actual": "Invalid",
+    "pass": true,
+    "output": "Invalid input\nPaste one complete http:// or https:// address with a valid host. Use up to 2,048 characters."
+  },
+  {
+    "id": 17,
+    "url": "https://bad host.test",
+    "expected": "Invalid",
+    "actual": "Invalid",
+    "pass": true,
+    "output": "Invalid input\nPaste one complete http:// or https:// address with a valid host. Use up to 2,048 characters."
+  },
+  {
+    "id": 18,
+    "url": "https://climb.test",
+    "expected": "Name",
+    "actual": "Name",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · climb.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nFlag\nName — climb resembles cimb.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  },
+  {
+    "id": 19,
+    "url": "https://mxybznk.test",
+    "expected": "None",
+    "actual": "None",
+    "pass": true,
+    "output": "No listed flags\n\nParsed host · mxybznk.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nThis result cannot prove safety. Verify unexpected requests through a known contact before sharing information."
+  },
+  {
+    "id": 20,
+    "url": "https://notiny.cc.test",
+    "expected": "None",
+    "actual": "None",
+    "pass": true,
+    "output": "No listed flags\n\nParsed host · notiny.cc.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nThis result cannot prove safety. Verify unexpected requests through a known contact before sharing information."
+  },
+  {
+    "id": 21,
+    "url": "https://example.org/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected": "None",
+    "actual": "None",
+    "pass": true,
+    "output": "No listed flags\n\nParsed host · example.org\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nPass\nName — No listed bank or government lookalike matched.\nThis result cannot prove safety. Verify unexpected requests through a known contact before sharing information."
+  },
+  {
+    "id": 22,
+    "url": "https://example.org/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "expected": "Invalid",
+    "actual": "Invalid",
+    "pass": true,
+    "output": "Invalid input\nPaste one complete http:// or https:// address with a valid host. Use up to 2,048 characters."
+  },
+  {
+    "id": 23,
+    "url": "https://example.org:99999",
+    "expected": "Invalid",
+    "actual": "Invalid",
+    "pass": true,
+    "output": "Invalid input\nPaste one complete http:// or https:// address with a valid host. Use up to 2,048 characters."
+  },
+  {
+    "id": 24,
+    "url": "https://maybank.com.test",
+    "expected": "Name",
+    "actual": "Name",
+    "pass": true,
+    "output": "1 warning\n\nParsed host · maybank.com.test\n\nPass\nHTTP — HTTPS specified. Site identity remains unverified.\nPass\nIP — The host uses a domain name.\nPass\nShort — No listed shortener matched.\nFlag\nName — maybank appears outside the example bank endings.\nStop. Leave the link unopened. Use a saved bookmark or contact the organisation through a known number. Never enter a PIN to receive cashback."
+  }
+]
