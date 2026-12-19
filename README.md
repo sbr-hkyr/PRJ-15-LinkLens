@@ -20,12 +20,4 @@ For offline use, download and open [LinkLens.html](LinkLens.html).
 
 The build runs 24 offline URL cases and mobile interface checks, refreshes the screenshots and [test results](evidence.json), then copies the tested HTML into the GitHub Pages folder. Use `npm test` to run just the checks.
 
-## Limits
-
-The name list and one-edit comparisons can miss imitations and flag unrelated words. The checker cannot inspect a destination page, verify ownership or follow redirects. Use dummy addresses only.
-
-CCS2263 individual project. OpenAI Codex assisted with design, implementation, testing and documentation.
-
-## Typography
-
-The interface uses Swiss Knife when installed and an embedded [Inter](https://rsms.me/inter/) variable font otherwise. The Latin font is bundled from Fontsource under the SIL Open Font License 1.1, included in the HTML. No font requests leave the browser.
+## CCS2263 individual project.
