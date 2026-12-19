@@ -14,8 +14,8 @@ For offline use, download and open [LinkLens.html](LinkLens.html).
 ## Build in VS Code
 
 1. Open this repository folder in VS Code with Node.js and Google Chrome installed.
-2. Run `npm ci` in the integrated terminal.
-3. Press **Ctrl+Shift+B** or run `npm run build`.
+2. Run `npm.cmd ci` on Windows or `npm ci` on macOS and Linux in the integrated terminal.
+3. Press **Ctrl+Shift+B** or run `npm.cmd run build` on Windows (`npm run build` elsewhere).
 4. Open `docs/index.html` after the checks pass.
 
 The build runs 24 offline URL cases and mobile interface checks, refreshes the screenshots and [test results](evidence.json), then copies the tested HTML into the GitHub Pages folder. Use `npm test` to run just the checks.

@@ -1,10 +1,21 @@
 {
   "version": "2.0.0",
-  "tasks": [{
-    "label": "Test and build LinkLens",
-    "type": "npm",
-    "script": "build",
-    "group": {"kind":"build","isDefault":true},
-    "problemMatcher": []
-  }]
+  "tasks": [
+    {
+      "label": "Run LinkLens tests",
+      "type": "process",
+      "command": "node",
+      "args": ["test.cjs"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Test and build LinkLens",
+      "type": "process",
+      "command": "node",
+      "args": ["build.cjs"],
+      "dependsOn": "Run LinkLens tests",
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": []
+    }
+  ]
 }
